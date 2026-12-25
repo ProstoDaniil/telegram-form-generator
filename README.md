@@ -107,3 +107,11 @@ python -m PyInstaller --onefile --windowed --name questionnaire.generator_v1 mai
 ## License / Лицензия
 
 [MIT License](LICENSE) © 2024 ProstoDaniil.
+
+## Screenshots / Скриншоты
+
+Original Russian-language v1.0 form builder with fictitious questions and empty connection details. / Оригинальный русскоязычный интерфейс v1.0 с демонстрационными вопросами и пустыми реквизитами подключения.
+
+![settings-ru](docs/screenshot-settings-ru.jpg)
+
+![ru](docs/screenshot-ru.jpg)
