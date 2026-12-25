@@ -1,121 +1,109 @@
-### 🎥 Демонстрация работы
+# Telegram Form Generator / Генератор анкет
 
-[![Демонстрация работы программы на YouTube](https://img.youtube.com/vi/6T9xJBeij1U/0.jpg)](https://www.youtube.com/watch?v=6T9xJBeij1U)
+[English](#english) · [Русский](#русский) · [Windows release v1.0](https://github.com/ProstoDaniil/telegram-form-generator/releases/tag/v1.0) · [MIT](LICENSE)
 
-*<p align="center">Нажмите на картинку, чтобы посмотреть видео-обзор на YouTube</p>*
+[![Application demonstration on YouTube](https://img.youtube.com/vi/6T9xJBeij1U/0.jpg)](https://www.youtube.com/watch?v=6T9xJBeij1U)
 
----
+<img width="1886" height="475" alt="Telegram Form Generator desktop editor" src="https://github.com/user-attachments/assets/fe2058da-66aa-44c7-9f09-747c10f6e074" />
 
-# Генератор HTML-анкет с отправкой в Telegram и Google Sheets
+## English
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python Version](https://img.shields.io/badge/python-3.x-blue.svg)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/status-active-success.svg)]()
+A free Python/Tkinter desktop editor for building standalone HTML questionnaires with Telegram and/or Google Sheets integrations. The application interface is in Russian. This is an AI-assisted portfolio prototype, not a hardened public survey platform.
 
-Десктопное приложение на Python (Tkinter) для визуального создания стильных HTML-анкет. Ответы из анкеты могут быть мгновенно отправлены в ваш Telegram-чат и/или автоматически записаны в Google Таблицу.
+### Features
 
-<img width="1886" height="475" alt="изображение" src="https://github.com/user-attachments/assets/fe2058da-66aa-44c7-9f09-747c10f6e074" />
+- Free-text and single-choice questions, required fields, reordering and conditional visibility.
+- 25+ form color themes, configurable fonts and 10 desktop editor themes.
+- Save and reopen questionnaire projects as JSON; preview and export a standalone HTML file.
+- Send responses to Telegram or an Apps Script-backed Google Sheet.
+- Optional client-side password prompt and browser-local submission limit (not security controls).
 
+### Quick start
 
----
+**Windows:** download `questionnaire.generator_v1.exe` from the [v1.0 release](https://github.com/ProstoDaniil/telegram-form-generator/releases/tag/v1.0). The historical executable is unsigned; the editor does not require administrator rights. Verify download provenance and inspect the source; do not disable security software or add antivirus exclusions.
 
-### ⭐ Важное примечание о проекте
+**From source:** Python 3 with Tkinter is required. No third-party runtime packages are needed.
 
-Этот проект был создан в первую очередь **для портфолио** и для демонстрации навыков работы с различными технологиями. Важно отметить несколько моментов:
+```bash
+git clone https://github.com/ProstoDaniil/telegram-form-generator.git
+cd telegram-form-generator
+python main.py
+```
 
-*   **🤖 Код в основном собран через ИИ:** Большая часть кода была написана в тандеме с AI-ассистентами (такими как ChatGPT), что является демонстрацией современных подходов к разработке. Моя роль заключалась в постановке задач, проектировании архитектуры, отладке и доработке функционала.
-*   **⚠️ Возможны ошибки:** Проект функционирует и выполняет свои основные задачи, но, как и любой проект для портфолио, он может содержать баги или недочёты. Я буду благодарен, если вы сообщите о них в разделе [Issues](https://github.com/ProstoDaniil/telegram-form-generator/issues).
-*   **❤️ Абсолютно бесплатно:** Программа полностью бесплатна и распространяется под лицензией MIT. Вы можете свободно использовать, изменять и распространять её.
+For a local Windows build:
 
----
+```powershell
+python -m pip install pyinstaller
+python -m PyInstaller --onefile --windowed --name questionnaire.generator_v1 main.py
+```
 
-### 🚀 Основные возможности
+The executable appears under `dist/`. This recipe does not guarantee a byte-identical historic binary.
 
-- **Визуальный конструктор:** Добавляйте, удаляйте и меняйте порядок вопросов без написания кода.
-- **Типы вопросов:** Поддержка вопросов со свободным ответом и с выбором одного варианта.
-- **Зависимые вопросы:** Вопрос может появляться только при выборе определённого ответа на предыдущий вопрос.
-- **Интеграция:**
-  - **Telegram:** Получайте уведомления с ответами в любой чат или канал.
-  - **Google Sheets:** Автоматически сохраняйте все ответы в вашу таблицу.
-- **Кастомизация:**
-  - **Темы для анкет:** 25+ встроенных цветовых тем для HTML-страницы.
-  - **Шрифты:** Настройка шрифтов на сгенерированном сайте.
-  - **Темы для приложения:** 10 тем для самого GUI-редактора.
-- **Безопасность:** Возможность установить пароль на доступ к анкете.
-- **Ограничения:** Можно ограничить отправку анкеты одним разом для одного браузера.
-- **Всё в одном файле:** Генерирует единый `index.html` файл, который можно разместить на любом хостинге.
+### Integration and safety
 
----
+1. Create questions, choose a layout and enable the desired integration.
+2. For Telegram, use a disposable test bot and chat identifier. The connection-test button **sends a real Telegram message**. The historical implementation disables TLS certificate verification; do not use it with real credentials.
+3. For Google Sheets, create a test sheet named `Ответы` with headers matching your question labels. Copy the bundled Apps Script into the spreadsheet's Apps Script editor and deploy according to your account's policy. Keep its URL private.
+4. Preview and export the HTML using synthetic test data only.
 
-### ⚙️ Как запустить
+**Important limitations:**
 
-#### Для обычных пользователей
+- Exported HTML contains the bot token, chat ID and Google web-app URL in client-side code; saved questionnaire JSON can also contain credentials and the password. Preview files on disk can retain them. Never publish or share these files with secrets. Revoke exposed tokens.
+- The password is reversible Base64 encoding in JavaScript; the submission limit uses local storage. Neither provides authentication or security. A public form requires a backend with server-side secrets, verified TLS, access controls, validation and rate limiting.
+- The bundled Apps Script does not authenticate senders. The browser's no-CORS request cannot reliably confirm that a row was stored.
+- Use v1.0 only for local experiments with synthetic data and disposable credentials, never in production or for sensitive records or with untrusted respondents.
 
-Самый простой способ — скачать готовый `.exe` файл со страницы [**Релизов**](https://github.com/ProstoDaniil/telegram-form-generator/releases).
+## Русский
 
-#### Для разработчиков
+Бесплатный настольный редактор на Python/Tkinter для создания HTML-анкет с интеграцией Telegram и/или Google Таблиц. Интерфейс на русском языке. Это прототип для портфолио, созданный при помощи AI-ассистентов, а не защищённая платформа для публичных опросов.
 
-1.  Убедитесь, что у вас установлен Python 3.
-2.  Клонируйте репозиторий:
-    ```bash
-    git clone https://github.com/ProstoDaniil/telegram-form-generator.git
-    cd telegram-form-generator
-    ```
-3.  Запустите главный скрипт. Внешние библиотеки не требуются.
-    ```bash
-    python main.py
-    ```
+### Возможности
 
----
+- Свободный ответ и выбор одного варианта, обязательные вопросы, изменение порядка и условный показ.
+- Более 25 цветовых тем анкет, настройка шрифтов и 10 тем редактора.
+- Сохранение проектов в JSON, предварительный просмотр и экспорт самостоятельного HTML-файла.
+- Отправка ответов в Telegram и/или Google Таблицы через Apps Script.
+- Необязательный пароль и ограничение отправки средствами браузера (не обеспечивают защиту).
 
-### 📦 Сборка `.exe` с помощью `auto-py-to-exe`
+### Запуск и сборка
 
-Если вы хотите собрать свой собственный исполняемый файл для Windows:
+**Windows:** скачайте `questionnaire.generator_v1.exe` из [релиза v1.0](https://github.com/ProstoDaniil/telegram-form-generator/releases/tag/v1.0). Историческая сборка не подписана; редактор не требует прав администратора. Проверяйте источник и код. Не отключайте антивирус и не добавляйте исключения.
 
-1.  Установите `auto-py-to-exe`:
-    ```bash
-    pip install auto-py-to-exe
-    ```
-2.  Запустите инструмент, введя в терминале команду:
-    ```bash
-    auto-py-to-exe
-    ```
-3.  В открывшемся графическом интерфейсе укажите следующие настройки:
-    - **Script Location:** Выберите ваш файл `main.py`.
-    - **One File:** Выберите "One File" для создания единого `.exe`.
-    - **Console Window:** Выберите "Window Based (hide the console)" для скрытия консоли.
-    - **Icon:** (По желанию) Укажите путь к файлу `.ico` для иконки вашего приложения.
-4.  Нажмите большую синюю кнопку "CONVERT .PY TO .EXE".
-5.  Готовый файл будет находиться в папке `output`.
+**Из исходников:** необходим Python 3 с Tkinter, дополнительные библиотеки для работы не требуются.
 
----
+```bash
+git clone https://github.com/ProstoDaniil/telegram-form-generator.git
+cd telegram-form-generator
+python main.py
+```
 
-> ### ❗ Внимание: Возможна реакция антивируса
->
-> **Браузер или антивирус (включая Защитник Windows) могут заблокировать скачанный `.exe` файл.**
->
-> **Почему это происходит?**
-> Это нормальная реакция на программы, созданные индивидуальными разработчиками. Файл скомпилирован из скрипта Python и **не имеет цифровой подписи** от крупной компании (например, Microsoft), покупка которой стоит дорого. Из-за отсутствия такой подписи антивирусы проявляют повышенную осторожность.
->
-> **Что делать?**
-> Программа не содержит вирусов. Весь исходный код открыт и доступен для изучения в этом репозитории.
-> *   При блокировке Защитником Windows нажмите **"Подробнее" → "Выполнить в любом случае"**.
-> *   Если файл блокирует другой антивирус, возможно, потребуется добавить его в исключения.
-> *   
----
+Самостоятельная сборка Windows EXE:
 
-> #### 1. Безопасность API-ключей
-> **Сгенерированный HTML-файл содержит ваш токен Telegram-бота и URL веб-приложения Google в открытом виде.** Любой, у кого есть доступ к этому файлу, может их увидеть.
->
-> **Рекомендация:** Используйте этот инструмент только для личных целей или внутри доверенной группы людей (например, для коллег в вашей компании). **Не публикуйте сгенерированный HTML-файл в открытом доступе на публичных сайтах!**
-> 
+```powershell
+python -m pip install pyinstaller
+python -m PyInstaller --onefile --windowed --name questionnaire.generator_v1 main.py
+```
 
-### 🤝 Как помочь проекту
+Файл появится в каталоге `dist/`. Побайтовое совпадение с историческим EXE не гарантируется.
 
-Если вы нашли баг или у вас есть идея по улучшению, пожалуйста, создайте новое "Issue" [здесь](https://github.com/ProstoDaniil/telegram-form-generator/issues).
+### Настройка и ограничения безопасности
 
----
+1. Создайте вопросы, выберите оформление и включите нужную интеграцию.
+2. Для Telegram используйте отдельного тестового бота и идентификатор чата. Кнопка проверки **отправляет настоящее сообщение**. В v1.0 при проверке соединения отключена валидация TLS-сертификатов; не используйте её с рабочими секретами.
+3. Для Google Таблиц создайте тестовый лист `Ответы` с заголовками, совпадающими с текстом вопросов. Скопируйте встроенный Apps Script в редактор сценариев и разверните согласно правилам вашего аккаунта. Не распространяйте URL веб-приложения.
+4. Предварительно просмотрите и экспортируйте HTML, используя только тестовые данные.
 
-### 📄 Лицензия
+**Важные ограничения:**
 
-Этот проект распространяется под лицензией MIT. Подробности смотрите в файле [LICENSE](LICENSE).
+- В экспортированный HTML помещаются токен бота, ID чата и URL Google веб-приложения; JSON проекта может содержать эти секреты и пароль. Временные файлы предпросмотра также могут сохранять их. Не публикуйте и не пересылайте такие файлы с секретами. Раскрытые токены отзывайте.
+- Пароль в JavaScript кодируется обратимым Base64, а ограничение отправки основано на локальном хранилище браузера. Это не аутентификация. Для публичной анкеты нужны серверная часть, хранение секретов на сервере, корректная TLS-проверка, контроль доступа, валидация и ограничение частоты запросов.
+- Встроенный Apps Script не проверяет подлинность отправителя. Запрос браузера в режиме no-CORS не позволяет надёжно подтвердить запись строки.
+- Используйте v1.0 только для локальных экспериментов с вымышленными данными и отдельными тестовыми учётными данными. Не используйте для рабочих, конфиденциальных или персональных данных и с недоверенными респондентами.
+
+## Feedback / Обратная связь
+
+[Issues](https://github.com/ProstoDaniil/telegram-form-generator/issues) — report bugs and suggest improvements / сообщайте об ошибках и предлагайте улучшения. Never attach credentials or populated forms / не прикладывайте секреты или заполненные анкеты.
+
+## License / Лицензия
+
+[MIT License](LICENSE) © 2024 ProstoDaniil.
